@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<body>
+  <diagram>
+    <vertex id="::$I" pseudo="initial" excluded="False">
+      <rect x="0.0" y="0.0" width="20.0" height="20.0"/>
+      <pos x="-86.91769681984135" y="-85.43348673093129"/>
+    </vertex>
+    <vertex id="Root" background="#ffffcc" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="1055.6082347126528" height="912.3179138083028"/>
+      <pos x="-612.6952748661384" y="-9.86791519342114"/>
+    </vertex>
+    <vertex id="Initial" background="#e0e0e0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="100.0" height="30.0"/>
+      <pos x="477.61197332335087" y="69.37486841740758"/>
+    </vertex>
+    <vertex id="Unknown" background="#ffffcc" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="-52.45044023194146" width="223.70422248242255" height="108.45044023194146"/>
+      <pos x="407.98999972297656" y="181.06177629574177"/>
+    </vertex>
+    <vertex id="Flying" background="#e0e0e0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="-8.504626277441673" y="0.0" width="213.7381575666825" height="94.91899895458988"/>
+      <pos x="416.961217246528" y="277.0910853358556"/>
+    </vertex>
+    <vertex id="Clearance" background="#ffffcc" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="-27.269376985672068" width="225.45359891404786" height="74.80835514833882"/>
+      <pos x="228.12549198578262" y="487.17485727783037"/>
+    </vertex>
+    <vertex id="Landed" background="#e0e0e0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="221.99570674339682" height="119.60330279672286"/>
+      <pos x="489.2374926914845" y="600.1852738892267"/>
+    </vertex>
+    <vertex id="Disconnected" background="#ffffcc" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="191.0" height="83.0"/>
+      <pos x="774.7339469237254" y="416.9947366963031"/>
+    </vertex>
+    <vertex id="Alert" background="#ffd0d0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="1.7796281364811648" y="-35.28289564810416" width="174.05595904602814" height="118.42340314037392"/>
+      <pos x="135.25139867286617" y="623.7512882102773"/>
+    </vertex>
+    <vertex id="Root::$I" pseudo="initial" excluded="False">
+      <rect x="0.0" y="0.0" width="20.0" height="20.0"/>
+      <pos x="520.5491443668695" y="21.87539474777725"/>
+    </vertex>
+    <transition id="Root::$I-&gt;Initial:">
+      <source_point x="0.712486841740764" y="1.0"/>
+      <target_point x="0.5718690787833396" y="0.0"/>
+      <rule orient="V">
+        <anchor x="534.7988812016848" y="41.87539474777725"/>
+      </rule>
+      <text_pos x="534.7988812016848" y="55.62513158259242"/>
+      <text>
+        <rect x="-50.0" y="-10.0" width="100.0" height="20.0"/>
+        <pos x="534.7988812016848" y="55.62513158259242"/>
+      </text>
+    </transition>
+    <transition id="Initial-&gt;Unknown:init()">
+      <source_point x="0.5394013110504955" y="1.0"/>
+      <target_point x="0.5523458758814116" y="0.0"/>
+      <rule orient="V">
+        <anchor x="531.5521044284004" y="99.37486841740758"/>
+      </rule>
+      <text_pos x="531.5521044284004" y="113.99310224060395"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="535.9269728458074" y="109.61823382319633"/>
+      </text>
+    </transition>
+    <transition id="Unknown-&gt;Alert:timeout()">
+      <source_point x="0.07805581199861437" y="0.47682267619953517"/>
+      <target_point x="1.0" y="0.5588109799459527"/>
+      <rule orient="H">
+        <anchor x="407.98999972297656" y="180.32296521021237"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="56.976065192764054" y="180.32296521021237"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="56.976065192764054" y="654.6446905195801"/>
+      </rule>
+      <text_pos x="56.976065192764054" y="417.4838278648962"/>
+      <text>
+        <rect x="-27.5" y="-9.0" width="55.0" height="18.0"/>
+        <pos x="362.1466568296387" y="165.74777561969233"/>
+      </text>
+    </transition>
+    <transition id="Clearance-&gt;Alert:timeout()">
+      <source_point x="0.1362337475851765" y="0.5584150766705771"/>
+      <target_point x="0.6998258176891814" y="0.15037593984962466"/>
+      <rule orient="V">
+        <anchor x="258.83988067240864" y="534.7138354404972"/>
+      </rule>
+      <text_pos x="258.83988067240864" y="561.5911140013352"/>
+      <text>
+        <rect x="-27.5" y="-9.0" width="55.0" height="18.0"/>
+        <pos x="258.8398806724087" y="561.5911140013353"/>
+      </text>
+    </transition>
+    <transition id="Disconnected-&gt;Alert:timeout()">
+      <source_point x="0.736947911842303" y="0.5"/>
+      <target_point x="0.8294464873233975" y="0.8240601503759389"/>
+      <rule orient="V">
+        <anchor x="915.4909980856053" y="499.9947366963031"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="915.4909980856053" y="779.3252824334782"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="281.4011306377805" y="779.3252824334782"/>
+      </rule>
+      <text_pos x="598.4460643616928" y="779.3252824334782"/>
+      <text>
+        <rect x="-27.5" y="-9.0" width="55.0" height="18.0"/>
+        <pos x="919.8028159214659" y="525.610173173768"/>
+      </text>
+    </transition>
+    <transition id="Alert-&gt;Alert:timeout()">
+      <source_point x="0.24999999999999958" y="0.5"/>
+      <target_point x="0.5702051480549633" y="0.5"/>
+      <rule orient="V">
+        <anchor x="180.5450165708543" y="706.891795702547"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="180.5450165708543" y="762.7012035116252"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="236.27863070703643" y="762.7012035116252"/>
+      </rule>
+      <text_pos x="208.41182363894535" y="762.7012035116252"/>
+      <text>
+        <rect x="-27.5" y="-9.0" width="55.0" height="18.0"/>
+        <pos x="175.08787212234319" y="730.8089102608358"/>
+      </text>
+    </transition>
+    <transition id="Clearance-&gt;Landed:landingConfirmed()">
+      <source_point x="0.9104632543228535" y="0.49712576539460773"/>
+      <target_point x="0.10430479489923841" y="0.8733968108742015"/>
+      <rule orient="H">
+        <anchor x="453.5790908998305" y="497.0946411031879"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="512.392709351866" y="497.0946411031879"/>
+      </rule>
+      <text_pos x="512.392709351866" y="497.0946411031879"/>
+      <text>
+        <rect x="-55.0" y="-9.0" width="110.0" height="18.0"/>
+        <pos x="518.3558098282145" y="485.33432196309275"/>
+      </text>
+    </transition>
+    <transition id="Alert-&gt;Landed:landingConfirmed()">
+      <source_point x="0.5338749999999993" y="0.4965444383576516"/>
+      <target_point x="0.6712888504426716" y="0.39368144334368094"/>
+      <rule orient="H">
+        <anchor x="311.0869858553755" y="647.2708747629118"/>
+      </rule>
+      <text_pos x="400.16223927343" y="647.2708747629118"/>
+      <text>
+        <rect x="-55.0" y="-9.0" width="110.0" height="18.0"/>
+        <pos x="398.51162150813894" y="625.9223235638752"/>
+      </text>
+    </transition>
+    <transition id="::$I-&gt;Root:">
+      <source_point x="0.3086085313991987" y="0.9999999999999998"/>
+      <target_point x="0.5039272442006699" y="0.0"/>
+      <rule orient="V">
+        <anchor x="-80.74552619185738" y="-65.43348673093129"/>
+      </rule>
+      <text_pos x="-80.74552619185738" y="-37.65070096217622"/>
+      <text>
+        <rect x="-50.0" y="-10.0" width="100.0" height="20.0"/>
+        <pos x="-80.74552619185792" y="-37.65070096217622"/>
+      </text>
+    </transition>
+    <transition id="Unknown-&gt;Flying:tick()[is_flying]">
+      <source_point x="0.4798106572972033" y="0.5"/>
+      <target_point x="0.4999999999999997" y="0.5"/>
+      <rule orient="V">
+        <anchor x="515.3256697524275" y="237.06177629574177"/>
+      </rule>
+      <text_pos x="515.3256697524275" y="257.0764308157987"/>
+      <text>
+        <rect x="-43.5" y="-9.0" width="87.0" height="18.0"/>
+        <pos x="515.3256697524275" y="257.0764308157987"/>
+      </text>
+    </transition>
+    <transition id="Landed-&gt;Flying:tick()[is_flying]">
+      <source_point x="0.3263927182988605" y="0.5"/>
+      <target_point x="0.7169458445867083" y="0.5"/>
+      <rule orient="V">
+        <anchor x="561.6952748661384" y="600.1852738892267"/>
+      </rule>
+      <text_pos x="561.6952748661384" y="486.0976790898361"/>
+      <text>
+        <rect x="-43.5" y="-9.0" width="87.0" height="18.0"/>
+        <pos x="567.6952748661384" y="434.0976790898361"/>
+      </text>
+    </transition>
+    <transition id="Unknown-&gt;Disconnected:tick()[is_disconnected]">
+      <source_point x="0.5" y="0.5"/>
+      <target_point x="0.5" y="0.5"/>
+      <rule orient="H">
+        <anchor x="631.6942222053991" y="182.83655617977104"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="870.2339469237254" y="182.83655617977104"/>
+      </rule>
+      <text_pos x="870.2339469237254" y="182.83655617977104"/>
+      <text>
+        <rect x="-65.0" y="-9.0" width="130.0" height="18.0"/>
+        <pos x="836.2339469237253" y="162.83655617977104"/>
+      </text>
+    </transition>
+    <transition id="Flying-&gt;Disconnected:tick()[is_disconnected]">
+      <source_point x="0.5" y="0.4999999999999997"/>
+      <target_point x="0.20922161226394267" y="0.5"/>
+      <rule orient="H">
+        <anchor x="622.1947485357689" y="324.5505848131505"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="814.6952748661384" y="324.5505848131505"/>
+      </rule>
+      <text_pos x="814.6952748661384" y="324.5505848131505"/>
+      <text>
+        <rect x="-65.0" y="-9.0" width="130.0" height="18.0"/>
+        <pos x="763.6952748661384" y="300.5505848131505"/>
+      </text>
+    </transition>
+    <transition id="Landed-&gt;Disconnected:tick()[is_disconnected]">
+      <source_point x="0.5" y="0.4999999999999998"/>
+      <target_point x="0.5" y="0.5"/>
+      <rule orient="H">
+        <anchor x="711.2331994348813" y="659.9869252875881"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="870.2339469237254" y="659.9869252875881"/>
+      </rule>
+      <text_pos x="870.2339469237254" y="659.9869252875881"/>
+      <text>
+        <rect x="-65.0" y="-9.0" width="130.0" height="18.0"/>
+        <pos x="838.2339469237253" y="570.9869252875878"/>
+      </text>
+    </transition>
+    <transition id="Unknown-&gt;Landed:tick()[has_recent_data &amp;&amp; !is_flying]">
+      <source_point x="0.5062280232511235" y="0.8506796185641382"/>
+      <target_point x="0.49999999999999994" y="0.22309284677149982"/>
+      <rule orient="H">
+        <anchor x="631.6942222053991" y="220.86791519342114"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="752.6952748661384" y="220.86791519342114"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="752.6952748661384" y="626.8679151934213"/>
+      </rule>
+      <text_pos x="752.6952748661384" y="423.8679151934212"/>
+      <text>
+        <rect x="-101.5" y="-9.0" width="203.0" height="18.0"/>
+        <pos x="749.6952748661384" y="212.86791519342114"/>
+      </text>
+    </transition>
+    <transition id="Flying-&gt;Clearance:tick()[has_recent_data &amp;&amp; is_stopped &amp;&amp; is_near_ground]">
+      <source_point x="0.5" y="0.8194021293331873"/>
+      <target_point x="0.570271592468" y="0.5"/>
+      <rule orient="H">
+        <anchor x="408.45659096908634" y="354.86791519342114"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="356.69527486613845" y="354.86791519342114"/>
+      </rule>
+      <text_pos x="356.69527486613845" y="354.86791519342114"/>
+      <text>
+        <rect x="-160.0" y="-9.0" width="320.0" height="18.0"/>
+        <pos x="247.69527486613845" y="342.86791519342114"/>
+      </text>
+    </transition>
+    <transition id="Flying-&gt;Clearance:tick()[has_recent_data &amp;&amp; is_avg_stopped &amp;&amp; is_near_ground]">
+      <source_point x="0.5" y="0.4612019757868366"/>
+      <target_point x="0.14889885564946784" y="0.5"/>
+      <rule orient="H">
+        <anchor x="408.45659096908634" y="320.86791519342114"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="261.69527486613845" y="320.86791519342114"/>
+      </rule>
+      <text_pos x="261.69527486613845" y="320.86791519342114"/>
+      <text>
+        <rect x="-173.0" y="-9.0" width="346.0" height="18.0"/>
+        <pos x="177.69527486613845" y="308.86791519342114"/>
+      </text>
+    </transition>
+    <transition id="Flying-&gt;Alert:tick()[has_recent_data &amp;&amp; is_high_speed]">
+      <source_point x="0.5" y="0.14514301677535066"/>
+      <target_point x="0.23937271832085466" y="0.5"/>
+      <rule orient="H">
+        <anchor x="408.45659096908634" y="290.86791519342114"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="178.69527486613845" y="290.86791519342114"/>
+      </rule>
+      <text_pos x="178.69527486613845" y="290.86791519342114"/>
+      <text>
+        <rect x="-116.5" y="-9.0" width="233.0" height="18.0"/>
+        <pos x="283.69527486613845" y="271.86791519342114"/>
+      </text>
+    </transition>
+    <transition id="Disconnected-&gt;Unknown:tick()[has_recent_data]">
+      <source_point x="0.9003210887037333" y="0.5"/>
+      <target_point x="0.5000000000000002" y="0.17756109692535182"/>
+      <rule orient="V">
+        <anchor x="946.6952748661384" y="416.9947366963031"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="946.6952748661384" y="147.86791519342114"/>
+      </rule>
+      <text_pos x="946.6952748661384" y="147.86791519342114"/>
+      <text>
+        <rect x="-66.5" y="-9.0" width="133.0" height="18.0"/>
+        <pos x="850.6952748661382" y="115.86791519342114"/>
+      </text>
+    </transition>
+  </diagram>
+</body>

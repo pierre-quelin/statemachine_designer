@@ -1,0 +1,4 @@
+-r requirements.txt
+-e .
+pyinstaller >= 6.10
+pillow

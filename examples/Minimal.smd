@@ -1,0 +1,25 @@
+{
+  "$schema": "foundation-smd-5",
+  "machine": "Minimal",
+  "genopt": {
+    "namespace": "sample",
+    "generator": "statemachine-cpp"
+  },
+  "initial": "Off",
+  "states": [
+    {
+      "name": "Off",
+      "events": [
+        { "event": "powerOn", "to": "On" }
+      ]
+    },
+    {
+      "name": "On",
+      "events": [
+        { "event": "^entry", "action": "^handler" },
+        { "event": "^exit", "action": "^handler" },
+        { "event": "powerOff", "to": "Off" }
+      ]
+    }
+  ]
+}

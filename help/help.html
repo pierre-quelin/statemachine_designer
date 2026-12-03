@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+    "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <title>Foundation SMD syntax (foundation-smd-5)</title>
+</head>
+<body>
+
+<h1><a name="editor"></a>Editor assistance</h1>
+<table>
+<tr><th>Action</th><th>Effect</th></tr>
+<tr><td>Hover a JSON key</td><td>Tooltip with the key description, type and allowed values</td></tr>
+<tr><td><code>F1</code></td><td>Opens this panel at the section of the key under the cursor</td></tr>
+<tr><td><code>Ctrl+Space</code></td><td>Completes keys, state and event names, with their description</td></tr>
+</table>
+
+<h1><a name="files"></a>Files</h1>
+<table>
+<tr><th>Extension</th><th>Meaning</th></tr>
+<tr><td><code>.smd</code></td><td><b>StateMachineDesign</b> — JSON description (<code>foundation-smd-5</code>)</td></tr>
+<tr><td><code>.smv</code></td><td><b>StateMachineView</b> — diagram layout (XML geometry)</td></tr>
+</table>
+
+<h1><a name="root"></a>Document root</h1>
+<pre>{
+  "$schema": "foundation-smd-5",
+  "machine": "MyDevice",
+  "genopt": {
+    "namespace": "sample::statemachine",
+    "generator": "statemachine-cpp",
+    "trace": true,
+    "stateSignal": "state"
+  },
+  "timeRequests": [ ... ],
+  "initial": "Idle",
+  "states": [ { "name": "Idle" }, { "name": "On", "initial": "Ready", "states": [ ... ] } ]
+}</pre>
+<table>
+<tr><th>Field</th><th>Required</th><th>Notes</th></tr>
+<tr><td><code>$schema</code></td><td>yes</td><td>Must be <code>foundation-smd-5</code></td></tr>
+<tr><td><code>machine</code></td><td>yes</td><td>Machine name</td></tr>
+<tr><td><code>genopt.namespace</code></td><td>yes</td><td>C++ namespace for codegen (Foundation)</td></tr>
+<tr><td><code>genopt.generator</code></td><td>no</td><td>e.g. <code>statemachine-cpp</code></td></tr>
+<tr><td><code>genopt.trace</code></td><td>no</td><td>Global machine trace</td></tr>
+<tr><td><code>initial</code></td><td>yes</td><td>Name of the initial top-level state</td></tr>
+<tr><td><code>states</code></td><td>yes</td><td>Top-level states (the document root is a synthetic container, not a UML state)</td></tr>
+</table>
+
+<h1><a name="state"></a>State</h1>
+<pre>{
+  "name": "On",
+  "initial": "Idle",
+  "comment": "tooltip text",
+  "states": [ { "name": "Idle" }, ... ],
+  "events": [
+    { "event": "^entry", "action": "^handler" },
+    { "event": "^exit", "action": "^handler" }
+  ],
+  "guards": [ ... ]
+}</pre>
+<table>
+<tr><th>Field</th><th>Required</th><th>Notes</th></tr>
+<tr><td><code>name</code></td><td>yes</td><td>Local UML name (PascalCase). Must be unique among siblings for lookup.</td></tr>
+<tr><td><code>initial</code></td><td>composite</td><td>Name of the initial direct substate; required when <code>states</code> is present.</td></tr>
+<tr><td><code>states</code></td><td>no</td><td>Non-empty ⇒ composite state; <code>initial</code> is declared on this group.</td></tr>
+<tr><td><code>comment</code></td><td>no</td><td>Free text shown as the state tooltip.</td></tr>
+<tr><td><code>events</code></td><td>no</td><td>Event handlers (including <code>^entry</code> / <code>^exit</code>) and event-triggered transitions.</td></tr>
+<tr><td><code>guards</code></td><td>no</td><td>Completion / guard-only transitions evaluated in order.</td></tr>
+</table>
+
+<h1><a name="events-guards"></a>Events, Guards &amp; Actions</h1>
+<table>
+<tr><th>Pattern</th><th>Kind</th></tr>
+<tr><td><code>event: "^entry"</code> / <code>"^exit"</code> + <code>action</code></td><td>State entry / exit (no <code>guard</code> or <code>to</code>)</td></tr>
+<tr><td><code>event</code> + <code>to</code> [+ <code>guard</code>] [+ <code>action</code>]</td><td>Direct event transition</td></tr>
+<tr><td><code>event</code> + <code>action</code> (no <code>to</code>)</td><td>Internal reaction</td></tr>
+<tr><td><code>guard</code> + <code>to</code> [+ <code>else</code>] [+ <code>action</code>] (in <code>guards</code>)</td><td>Transition evaluated on <code>^check</code> (no event)</td></tr>
+</table>
+<pre>"events": [
+  { "event": "^entry", "action": ["^handler", { "^arm": "transferTimeout" }] },
+  { "event": "^exit", "action": ["^handler", { "^cancel": "transferTimeout" }] },
+  { "event": "heartbeat", "action": "^handler" },
+  { "event": "transfer", "action": "^check" },
+  { "event": "blocked", "guard": "isBlocked", "to": "Jam", "action": "^handler" }
+],
+"guards": [
+  { "guard": "canTransfer", "to": "WaitingTray", "else": "NoTray" }
+]</pre>
+
+<p>Guards: boolean expression (supports <code>!</code>, <code>&amp;&amp;</code>, <code>||</code>). <code>else</code> requires <code>guard</code> and a different target; <code>action</code> applies only to the <code>to</code> branch (use two separate <code>guards</code> entries if <code>else</code> also needs an action).</p>
+<p>Actions: string or array of <code>"^handler"</code>, <code>"^check"</code>, method name, <code>{ "^arm": "..." }</code>, <code>{ "^cancel": "..." }</code>.</p>
+
+<h1><a name="timers"></a>Timers</h1>
+<pre>"timeRequests": [
+  { "name": "transferTimeout", "event": "transferTimeout", "config": "TransferTimeout" }
+]</pre>
+<p>Arm or cancel timers anywhere in <code>action</code> using <code>{ "^arm": "name" }</code> or <code>{ "^cancel": "name" }</code> (or arrays of names).</p>
+
+<h1><a name="validation"></a>Validation levels in Statemachine Designer</h1>
+<ol>
+<li><b>JSON</b> — syntax + <code>schemas/foundation-smd-5.schema.json</code> keywords (owned by Foundation)</li>
+<li><b>State machine</b> — Foundation description rules (initials, targets, check-phase, timers…)</li>
+</ol>
+
+<h1><a name="import-export"></a>Import / Export</h1>
+<table>
+<tr><th>Direction</th><th>Formats</th><th>Notes</th></tr>
+<tr><td><b>Import…</b></td><td>PlantUML (<code>.puml</code>)</td><td>Converts a compatible diagram into <code>foundation-smd-5</code> JSON (e.g. <code>examples/Minimal.puml</code>)</td></tr>
+<tr><td><b>Export…</b></td><td>PlantUML (<code>.puml</code>), Mermaid (<code>.mmd</code>), PDF (<code>.pdf</code>), SVG (<code>.svg</code>), PNG (<code>.png</code>)</td><td>PlantUML and Mermaid export the design; PDF, SVG and PNG export the diagram view</td></tr>
+<tr><td><b>Copy</b> (<code>Ctrl+C</code> / right-click)</td><td>Image (PNG), Mermaid, PlantUML</td><td>Copies the diagram image or text representation to the clipboard from the diagram view</td></tr>
+</table>
+
+</body>
+</html>

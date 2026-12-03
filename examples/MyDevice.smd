@@ -1,0 +1,89 @@
+{
+  "$schema": "foundation-smd-5",
+  "machine": "MyDevice",
+  "genopt": {
+    "namespace": "sample::statemachine",
+    "generator": "statemachine-cpp",
+    "trace": true
+  },
+  "timeRequests": [
+    {
+      "name": "transferTimeout",
+      "event": "transferTimeout",
+      "config": "TransferTimeout"
+    }
+  ],
+  "initial": "NotReady",
+  "states": [
+    {
+      "name": "NotReady",
+      "events": [
+        { "event": "^entry", "action": "^check" }
+      ],
+      "guards": [
+        { "guard": "isReady", "to": "Ready" }
+      ]
+    },
+    {
+      "name": "Ready",
+      "initial": "Idle",
+      "events": [
+        { "event": "^entry", "action": "^handler" }
+      ],
+      "guards": [
+        { "guard": "!isReady", "to": "NotReady" }
+      ],
+      "states": [
+        {
+          "name": "Idle",
+          "events": [
+            { "event": "^entry", "action": "^handler" },
+            { "event": "heartbeat", "action": "^handler" },
+            { "event": "transfer", "action": "^check" }
+          ],
+          "guards": [
+            { "guard": "canTransfer", "to": "WaitingTray", "else": "NoTray" }
+          ]
+        },
+        {
+          "name": "WaitingTray",
+          "events": [
+            { "event": "^entry", "action": ["^handler", { "^arm": "transferTimeout" }] },
+            { "event": "^exit", "action": ["^handler", { "^cancel": "transferTimeout" }] },
+            { "event": "trayPresent", "to": "Tray" },
+            { "event": "blocked", "guard": "isBlocked", "to": "Jam", "action": "^handler" },
+            { "event": "transferTimeout", "to": "NoTray" },
+            { "event": "reset", "to": "Idle" }
+          ]
+        },
+        {
+          "name": "Tray",
+          "events": [
+            { "event": "^entry", "action": "^handler" },
+            { "event": "trayAbsent", "to": "NoTray", "action": "^handler" },
+            { "event": "transfer", "guard": "canTransfer", "to": "WaitingTray" },
+            { "event": "reset", "to": "Idle" }
+          ]
+        },
+        {
+          "name": "NoTray",
+          "events": [
+            { "event": "^entry", "action": "^handler" },
+            { "event": "transfer", "to": "WaitingTray" },
+            { "event": "reset", "to": "Idle" }
+          ]
+        },
+        {
+          "name": "Jam",
+          "events": [
+            { "event": "^entry", "action": "^handler" },
+            { "event": "reset", "action": "^check" }
+          ],
+          "guards": [
+            { "guard": "canTransfer", "to": "Idle", "else": "NoTray" }
+          ]
+        }
+      ]
+    }
+  ]
+}

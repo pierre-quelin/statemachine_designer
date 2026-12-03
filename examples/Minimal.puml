@@ -1,0 +1,11 @@
+@startuml Minimal
+title Minimal (foundation-smd-4)
+
+[*] --> Off
+state Off
+state On
+On : entry / onEntry
+On : exit / onExit
+Off --> On : powerOn
+On --> Off : powerOff
+@enduml

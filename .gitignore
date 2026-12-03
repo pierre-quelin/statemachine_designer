@@ -1,0 +1,7 @@
+/.project
+/.pydevproject
+/.settings/
+/.venv/
+__pycache__/
+build/
+*.egg-info/

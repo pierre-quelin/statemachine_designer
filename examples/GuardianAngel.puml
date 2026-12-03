@@ -1,0 +1,91 @@
+@startuml
+
+[*] --> Root : cold start / init()
+[*] --> hist : restore_state(persisted)
+
+note right of Root : At startup, restore the last persisted state when available
+
+state Root {
+    state "H*" as hist <<deepHistory>>
+
+    [*] --> Initial
+    Initial --> Unknown : init()
+
+    state Unknown {
+        Unknown : entry / arm_timer(unknown_timeout_s)
+        Unknown : entry / tick() if last_datetime != null
+        Unknown : exit / cancel_timer()
+    }
+
+    state Flying {
+        Flying : entry / signal takeoff (if signals enabled)
+    }
+
+    note right of Clearance
+      entry / signal clearance + arm_timer(clearance_timeout_s)
+      exit / cancel_timer()
+    end note
+    state Clearance {
+        Clearance : entry()
+    }
+
+    state Landed {
+    }
+
+    note right of Disconnected
+      entry / arm_timer(disconnected_timeout_s)
+      exit / cancel_timer()
+      Loss of recent track = safety path
+    end note
+    state Disconnected {
+        Disconnected : entry()
+    }
+
+    note right of Alert
+      entry / signal alert + arm_timer(alert_repeat_timeout_s)
+      exit / cancel_timer()
+      timeout() re-enters Alert (re-notify)
+    end note
+    state Alert {
+        Alert : entry()
+    }
+
+    Alert --> Landed : landingConfirmed()
+    Alert --> Alert : timeout()
+    Clearance --> Landed : landingConfirmed()
+    Clearance --> Alert : timeout()
+    Disconnected --> Alert : timeout()
+    Unknown --> Alert : timeout()
+
+    Flying --> Clearance : tick()\n[has_recent_data && is_stopped && is_near_ground]
+    Flying --> Clearance : tick()\n[has_recent_data && is_avg_stopped && is_near_ground]
+    Flying --> Alert : tick()\n[has_recent_data && is_high_speed]
+    Flying --> Disconnected : tick()\n[is_disconnected]
+    Landed --> Flying : tick()\n[is_flying]
+    Landed --> Disconnected : tick()\n[is_disconnected]
+    Unknown --> Flying : tick()\n[is_flying]
+    Unknown --> Disconnected : tick()\n[is_disconnected]
+    Unknown --> Landed : tick()\n[has_recent_data && !is_flying]
+    Disconnected --> Unknown : tick()\n[has_recent_data]
+}
+
+note bottom of Root
+  tick() is evaluated in add_transition order (first match wins).
+  H* re-runs the restored substate entry (timers; signals if enabled).
+  Telemetry is outside the machine; update() writes sensors then tick().
+
+  Predicates (cfg/state_machine):
+  - has_recent_data: 0 <= age(last_datetime) <= max_track_age_s
+  - is_disconnected: last_datetime != null && !has_recent_data
+  - is_flying: has_recent_data && avg_speed > flying_speed_mps
+  - is_stopped: speed < stopped_speed_mps
+  - is_avg_stopped: avg_speed < stopped_speed_mps
+  - is_near_ground: altitude_gnd_calc < clearance_max_agl_m
+  - is_high_speed: avg_speed > high_speed_mps
+  avg_speed = weighted mean over avg_speed_window_min (DB)
+
+  Grey zone: stay Flying when no tick() guard matches
+  (fresh data, not stopped+ground, not high_speed).
+end note
+
+@enduml

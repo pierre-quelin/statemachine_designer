@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<body>
+  <diagram>
+    <vertex id="Ready" background="#ffffcc" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="656.0" height="536.6748308286631"/>
+      <pos x="38.0" y="245.0"/>
+    </vertex>
+    <vertex id="Idle" background="#c0c0c0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="161.0" height="70.0"/>
+      <pos x="23.0" y="77.0"/>
+    </vertex>
+    <vertex id="WaitingTray" background="#c0c0c0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="-25.974430737064324" width="140.30949065602" height="96.0"/>
+      <pos x="445.69050934398" y="76.97443073706432"/>
+    </vertex>
+    <vertex id="Tray" background="#c0c0c0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="124.0" height="48.0"/>
+      <pos x="251.5705022869601" y="186.96911173548114"/>
+    </vertex>
+    <vertex id="NoTray" background="#c0c0c0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="-5.5" y="0.0" width="152.5" height="77.0"/>
+      <pos x="206.07848078933478" y="305.4232922111929"/>
+    </vertex>
+    <vertex id="Jam" background="#c0c0c0" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="124.0" height="65.0"/>
+      <pos x="41.0" y="430.0"/>
+    </vertex>
+    <vertex id="Ready::$I" pseudo="initial" excluded="False">
+      <rect x="0.0" y="0.0" width="20.0" height="20.0"/>
+      <pos x="94.0" y="42.0"/>
+    </vertex>
+    <vertex id="NotReady" background="#ffffcc" show_sub="True" show_actions="True" excluded="False">
+      <rect x="0.0" y="0.0" width="110.0" height="56.052025026135254"/>
+      <pos x="291.899495948785" y="130.94797497386475"/>
+    </vertex>
+    <vertex id="::$I" pseudo="initial" excluded="False">
+      <rect x="0.0" y="0.0" width="20.0" height="20.0"/>
+      <pos x="338.0573440277183" y="84.52911526399114"/>
+    </vertex>
+    <transition id="Ready::$I-&gt;Idle:">
+      <source_point x="0.5" y="1.0"/>
+      <target_point x="0.5031055900621118" y="0.0"/>
+      <rule orient="V">
+        <anchor x="104.0" y="62.0"/>
+      </rule>
+      <text_pos x="104.0" y="69.5"/>
+      <text>
+        <rect x="-50.0" y="-10.0" width="100.0" height="20.0"/>
+        <pos x="104.0" y="69.5"/>
+      </text>
+    </transition>
+    <transition id="Idle-&gt;WaitingTray:[canTransfer]">
+      <source_point x="1.0" y="0.23084982352349662"/>
+      <target_point x="0.0" y="0.4391613296525498"/>
+      <rule orient="H">
+        <anchor x="184.0" y="93.15948764664476"/>
+      </rule>
+      <text_pos x="314.84525467199" y="93.15948764664478"/>
+      <text>
+        <rect x="-41.0" y="-9.0" width="82.0" height="18.0"/>
+        <pos x="318.6874065930565" y="74.68505690958045"/>
+      </text>
+    </transition>
+    <transition id="Idle-&gt;NoTray:[else]">
+      <source_point x="0.49689440993788814" y="0.0"/>
+      <target_point x="0.5" y="0.47502217907541666"/>
+      <rule orient="V">
+        <anchor x="102.99999999999999" y="147.0"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="102.99999999999999" y="342.0"/>
+      </rule>
+      <text_pos x="102.99999999999999" y="342.0"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="120.62961931520624" y="241.36860768426607"/>
+      </text>
+    </transition>
+    <transition id="WaitingTray-&gt;Tray:trayPresent">
+      <source_point x="0.31797828186774263" y="0.0"/>
+      <target_point x="1.0" y="0.7413135944868827"/>
+      <rule orient="V">
+        <anchor x="490.30588011251933" y="147.0"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="490.30588011251933" y="222.5521642708515"/>
+      </rule>
+      <text_pos x="490.30588011251933" y="222.5521642708515"/>
+      <text>
+        <rect x="-34.5" y="-9.0" width="69.0" height="18.0"/>
+        <pos x="429.6709417957299" y="216.65710082338586"/>
+      </text>
+    </transition>
+    <transition id="WaitingTray-&gt;Jam:blocked[isBlocked]">
+      <source_point x="0.863730364793531" y="0.0"/>
+      <target_point x="0.5" y="0.7230769230769231"/>
+      <rule orient="V">
+        <anchor x="566.8800768922987" y="147.0"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="566.8800768922987" y="477.0"/>
+      </rule>
+      <text_pos x="566.8800768922987" y="477.0"/>
+      <text>
+        <rect x="-118.5" y="-9.0" width="237.0" height="18.0"/>
+        <pos x="361.39500815206804" y="448.3668346837384"/>
+      </text>
+    </transition>
+    <transition id="WaitingTray-&gt;NoTray:after(transferTimeout)">
+      <source_point x="0.623787638679608" y="0.5"/>
+      <target_point x="0.7823129251700676" y="0.9033554515934868"/>
+      <rule orient="V">
+        <anchor x="533.2138352046372" y="147.0"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="533.2138352046372" y="374.9816619838914"/>
+      </rule>
+      <text_pos x="533.2138352046372" y="374.9816619838914"/>
+      <text>
+        <rect x="-61.5" y="-9.0" width="123.0" height="18.0"/>
+        <pos x="422.8919335449233" y="358.13862356256107"/>
+      </text>
+    </transition>
+    <transition id="WaitingTray-&gt;Idle:reset">
+      <source_point x="0.0" y="0.6666666666666666"/>
+      <target_point x="1.0" y="0.5428571428571428"/>
+      <rule orient="H">
+        <anchor x="445.69050934398" y="115.0"/>
+      </rule>
+      <text_pos x="314.84525467199" y="115.0"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="317.3717104351896" y="108.26278463146787"/>
+      </text>
+    </transition>
+    <transition id="Tray-&gt;Idle:reset">
+      <source_point x="0.5" y="1.0"/>
+      <target_point x="0.49999999999999994" y="0.8857142857142857"/>
+      <rule orient="V">
+        <anchor x="313.5705022869601" y="186.96911173548114"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="313.5705022869601" y="139.0"/>
+      </rule>
+      <text_pos x="313.5705022869601" y="139.0"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="272.30505815470076" y="128.05202502613525"/>
+      </text>
+    </transition>
+    <transition id="NoTray-&gt;Idle:reset">
+      <source_point x="0.05245901639344262" y="0.18930789336113096"/>
+      <target_point x="0.8198757763975155" y="0.0"/>
+      <rule orient="H">
+        <anchor x="200.57848078933478" y="320.0"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="155.0" y="320.0"/>
+      </rule>
+      <text_pos x="155.0" y="320.0"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="185.0" y="198.0"/>
+      </text>
+    </transition>
+    <transition id="Tray-&gt;NoTray:trayAbsent">
+      <source_point x="0.5500623102965089" y="0.16942247533328705"/>
+      <target_point x="0.7816376916353602" y="0.0"/>
+      <rule orient="V">
+        <anchor x="319.7782287637272" y="234.96911173548114"/>
+      </rule>
+      <text_pos x="319.7782287637272" y="270.196201973337"/>
+      <text>
+        <rect x="-84.5" y="-9.0" width="169.0" height="18.0"/>
+        <pos x="319.7782287637272" y="270.196201973337"/>
+      </text>
+    </transition>
+    <transition id="Tray-&gt;WaitingTray:transfer[canTransfer]">
+      <source_point x="0.6612903225806451" y="0.1623341487536507"/>
+      <target_point x="0.030987962398147124" y="0.0"/>
+      <rule orient="H">
+        <anchor x="375.5705022869601" y="194.76115087565637"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="450.03841456453193" y="194.76115087565637"/>
+      </rule>
+      <text_pos x="450.03841456453193" y="194.76115087565637"/>
+      <text>
+        <rect x="-61.0" y="-9.0" width="122.0" height="18.0"/>
+        <pos x="407.93081851120604" y="175.3916566911264"/>
+      </text>
+    </transition>
+    <transition id="NoTray-&gt;WaitingTray:transfer">
+      <source_point x="0.9829931972789113" y="0.11588872020661256"/>
+      <target_point x="0.48734961794816073" y="0.5"/>
+      <rule orient="H">
+        <anchor x="353.0784807893348" y="314.3467236671021"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="514.0702860096924" y="314.3467236671021"/>
+      </rule>
+      <text_pos x="514.0702860096924" y="314.3467236671021"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="439.9609169558388" y="307.60950829856995"/>
+      </text>
+    </transition>
+    <transition id="Jam-&gt;Idle:[canTransfer]">
+      <source_point x="0.1530328754437413" y="1.0"/>
+      <target_point x="0.22966507177033493" y="0.0"/>
+      <rule orient="V">
+        <anchor x="59.97607655502392" y="430.0"/>
+      </rule>
+      <text_pos x="59.97607655502392" y="288.5"/>
+      <text>
+        <rect x="-41.0" y="-9.0" width="82.0" height="18.0"/>
+        <pos x="52.97607655502392" y="293.5"/>
+      </text>
+    </transition>
+    <transition id="Jam-&gt;NoTray:[else]">
+      <source_point x="0.6693548387096778" y="1.0"/>
+      <target_point x="0.5068027210884353" y="0.8126845167377543"/>
+      <rule orient="V">
+        <anchor x="124.00000000000006" y="430.0"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="124.00000000000006" y="368.0"/>
+      </rule>
+      <text_pos x="124.00000000000006" y="368.0"/>
+      <text>
+        <rect x="-25.0" y="-9.0" width="50.0" height="18.0"/>
+        <pos x="146.0" y="409.0"/>
+      </text>
+    </transition>
+    <transition id="::$I-&gt;NotReady:">
+      <source_point x="0.44210759605333577" y="1.0"/>
+      <target_point x="0.5" y="0.0"/>
+      <rule orient="V">
+        <anchor x="346.899495948785" y="104.52911526399114"/>
+      </rule>
+      <text_pos x="346.899495948785" y="117.73854511892795"/>
+      <text>
+        <rect x="-50.0" y="-10.0" width="100.0" height="20.0"/>
+        <pos x="346.899495948785" y="117.73854511892795"/>
+      </text>
+    </transition>
+    <transition id="NotReady-&gt;Ready:[isReady]">
+      <source_point x="0.5" y="0.45833333333333354"/>
+      <target_point x="0.27591463414634143" y="0.0"/>
+      <rule orient="H">
+        <anchor x="291.899495948785" y="156.63848644417675"/>
+      </rule>
+      <rule orient="V">
+        <anchor x="218.99999999999997" y="156.63848644417675"/>
+      </rule>
+      <text_pos x="218.99999999999997" y="156.63848644417675"/>
+      <text>
+        <rect x="-30.5" y="-9.0" width="61.0" height="18.0"/>
+        <pos x="212.99999999999994" y="189.63848644417675"/>
+      </text>
+    </transition>
+    <transition id="Ready-&gt;NotReady:[!isReady]">
+      <source_point x="0.7557251908396944" y="0.0"/>
+      <target_point x="0.5" y="0.4791666666666665"/>
+      <rule orient="V">
+        <anchor x="533.7557251908395" y="245.0"/>
+      </rule>
+      <rule orient="H">
+        <anchor x="533.7557251908395" y="157.80623696555455"/>
+      </rule>
+      <text_pos x="533.7557251908395" y="157.80623696555455"/>
+      <text>
+        <rect x="-32.5" y="-9.0" width="65.0" height="18.0"/>
+        <pos x="537.7557251908397" y="191.80623696555455"/>
+      </text>
+    </transition>
+  </diagram>
+</body>

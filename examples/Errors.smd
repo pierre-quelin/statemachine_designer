@@ -1,0 +1,17 @@
+{
+  "$schema": "foundation-smd-5",
+  "machine": "Errors",
+  "genopt": {
+    "namespace": "sample",
+    "generator": "statemachine-cpp"
+  },
+  "initial": "Idle",
+  "states": [
+    {
+      "name": "Idle",
+      "events": [
+        { "event": "go", "to": "MissingState" }
+      ]
+    }
+  ]
+}

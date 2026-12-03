@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statemachine-designer"
+version = "0.0.0"
+description = "GUI editor for Foundation state machine designs"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6==6.12.0",
+    "jsonschema>=4.22.0",
+]
+
+[project.scripts]
+statemachine-designer = "statemachine_designer.statemachine_designer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+statemachine_designer = ["*.png", "*.svg"]
+
+[tool.setuptools.data-files]
+"share/statemachine_designer/schemas" = ["schemas/foundation-smd-5.schema.json"]
+"share/statemachine_designer/help" = ["help/help.html"]

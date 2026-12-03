@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.local/schemas/foundation-smd-5.schema.json",
+  "$comment": "SPDX-License-Identifier: MIT",
+  "title": "Foundation State Machine Design",
+  "description": "JSON Schema for Foundation .smd files (foundation-smd-5). Maintained by the Foundation team; Statemachine Designer consumes it for design-time validation. Source of truth for allowed keywords alongside SmdParser.",
+  "type": "object",
+  "required": ["$schema", "machine", "genopt", "initial", "states"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Foundation design schema version id (not a JSON Schema meta-URI).",
+      "const": "foundation-smd-5"
+    },
+    "machine": {
+      "type": "string",
+      "minLength": 1,
+      "description": "State machine name"
+    },
+    "genopt": { "$ref": "#/$defs/genopt" },
+    "initial": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the top-level initial state"
+    },
+    "timeRequests": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/timeRequest" }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/state" }
+    }
+  },
+  "$defs": {
+    "genopt": {
+      "type": "object",
+      "required": ["namespace"],
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "minLength": 1,
+          "description": "C++ namespace for codegen"
+        },
+        "generator": {
+          "type": "string",
+          "description": "e.g. statemachine-cpp"
+        },
+        "trace": {
+          "type": "boolean",
+          "description": "Global machine trace"
+        },
+        "stateSignal": {
+          "type": "string",
+          "description": "Pilot Signal name in setStateId (default: state)"
+        }
+      }
+    },
+    "timeRequest": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "event": {
+          "type": "string",
+          "description": "Event posted on expiration (defaults to name)"
+        },
+        "config": {
+          "type": "string",
+          "description": "Pilot config key for Delay (PascalCase)"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "required": ["states"] },
+          "then": { "required": ["initial"] },
+          "else": { "not": { "required": ["initial"] } }
+        }
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local UML name (typically PascalCase)"
+        },
+        "initial": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of this composite state's initial direct substate"
+        },
+        "depth": { "type": "integer" },
+        "comment": { "type": "string" },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/state" },
+          "description": "Non-empty ⇒ composite state"
+        },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/eventItem" },
+          "description": "Event handlers and event-triggered transitions (including ^entry and ^exit)"
+        },
+        "guards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/guardItem" },
+          "description": "Completion / guard-only transitions evaluated in order"
+        }
+      }
+    },
+    "timerRef": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "actionItem": {
+      "description": "^handler | ^check | method name | { ^arm | ^cancel }",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "^arm": { "$ref": "#/$defs/timerRef" },
+            "^cancel": { "$ref": "#/$defs/timerRef" }
+          }
+        }
+      ]
+    },
+    "actionField": {
+      "description": "Single action or ordered list of actions",
+      "oneOf": [
+        { "$ref": "#/$defs/actionItem" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/actionItem" }
+        }
+      ]
+    },
+    "eventItem": {
+      "type": "object",
+      "required": ["event"],
+      "additionalProperties": false,
+      "if": {
+        "properties": { "event": { "enum": ["^entry", "^exit"] } }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            { "required": ["guard"] },
+            { "required": ["to"] }
+          ]
+        }
+      },
+      "properties": {
+        "event": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Event name, ^entry, or ^exit"
+        },
+        "guard": {
+          "type": "string",
+          "description": "Boolean guard expression (supports !, &&, ||)"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Target state name"
+        },
+        "action": { "$ref": "#/$defs/actionField" }
+      }
+    },
+    "guardItem": {
+      "type": "object",
+      "required": ["guard", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "guard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Boolean guard expression (supports !, &&, ||)"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Target state name when guard is true"
+        },
+        "else": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Alternate target state name when guard is false"
+        },
+        "action": { "$ref": "#/$defs/actionField" }
+      }
+    }
+  }
+}

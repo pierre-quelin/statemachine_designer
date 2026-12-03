@@ -1,0 +1,75 @@
+{
+  "$schema": "foundation-smd-5",
+  "machine": "Imported",
+  "genopt": {
+    "namespace": "imported",
+    "generator": "statemachine-cpp"
+  },
+  "initial": "Root",
+  "states": [
+    {
+      "name": "Root",
+      "initial": "Initial",
+      "states": [
+        {
+          "name": "Initial",
+          "events": [
+            { "event": "init()", "to": "Unknown" }
+          ]
+        },
+        {
+          "name": "Unknown",
+          "events": [
+            { "event": "^entry", "action": "^handler" },
+            { "event": "^exit", "action": "^handler" },
+            { "event": "timeout()", "to": "Alert" },
+            { "event": "tick()", "guard": "is_flying", "to": "Flying" },
+            { "event": "tick()", "guard": "is_disconnected", "to": "Disconnected" },
+            { "event": "tick()", "guard": "has_recent_data && !is_flying", "to": "Landed" }
+          ]
+        },
+        {
+          "name": "Flying",
+          "events": [
+            { "event": "^entry", "action": "^handler" },
+            { "event": "tick()", "guard": "has_recent_data && is_stopped && is_near_ground", "to": "Clearance" },
+            { "event": "tick()", "guard": "has_recent_data && is_avg_stopped && is_near_ground", "to": "Clearance" },
+            { "event": "tick()", "guard": "has_recent_data && is_high_speed", "to": "Alert" },
+            { "event": "tick()", "guard": "is_disconnected", "to": "Disconnected" }
+          ]
+        },
+        {
+          "name": "Clearance",
+          "events": [
+            { "event": "entry()", "action": "^handler" },
+            { "event": "landingConfirmed()", "to": "Landed" },
+            { "event": "timeout()", "to": "Alert" }
+          ]
+        },
+        {
+          "name": "Landed",
+          "events": [
+            { "event": "tick()", "guard": "is_flying", "to": "Flying" },
+            { "event": "tick()", "guard": "is_disconnected", "to": "Disconnected" }
+          ]
+        },
+        {
+          "name": "Disconnected",
+          "events": [
+            { "event": "entry()", "action": "^handler" },
+            { "event": "timeout()", "to": "Alert" },
+            { "event": "tick()", "guard": "has_recent_data", "to": "Unknown" }
+          ]
+        },
+        {
+          "name": "Alert",
+          "events": [
+            { "event": "entry()", "action": "^handler" },
+            { "event": "landingConfirmed()", "to": "Landed" },
+            { "event": "timeout()", "to": "Alert" }
+          ]
+        }
+      ]
+    }
+  ]
+}
