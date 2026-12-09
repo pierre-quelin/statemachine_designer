@@ -3,7 +3,7 @@
 # Statemachine Designer
 
 Statemachine Designer est un outil bureautique permettant de concevoir et visualiser des machines à états pour le [framework Foundation](https://github.com/pierre-quelin/Foundation).
-Il offre une vue graphique de la machine à états et permet d'éditer sa description. Le dépôt du projet est [pierre-quelin/statemachine-designer](https://github.com/pierre-quelin/statemachine-designer).
+Il offre une vue graphique de la machine à états et permet d'éditer sa description.
 
 ## Format de conception et schéma Foundation
 
