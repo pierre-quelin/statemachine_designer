@@ -4,4 +4,7 @@
 /.venv/
 __pycache__/
 build/
+dist/
+release/
 *.egg-info/
+*.spec
