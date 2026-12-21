@@ -1,0 +1,25 @@
+name: CI & Release
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: 'Optional release tag to publish manually (leave empty for CI only)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  pipeline:
+    uses: pierre-quelin/.github/.github/workflows/python-ci.yml@main
+    with:
+      app-name: LoggerClient
+      enable-release: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.release-tag != '' }}
+      release-tag: ${{ inputs.release-tag }}
